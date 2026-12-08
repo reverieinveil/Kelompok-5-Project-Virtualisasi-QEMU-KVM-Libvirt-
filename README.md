@@ -2,11 +2,7 @@
 
 Repository ini berisi dokumentasi teknis proyek **Hypervisor Mini**, yaitu pembangunan lingkungan virtualisasi bertingkat (*nested virtualization*) menggunakan QEMU/KVM dan Libvirt pada Ubuntu Server 24.04 LTS yang berjalan di VirtualBox.
 
-> **Catatan penting tentang isi repository**
->
-> File script (`.sh`) dan XML di repository ini disusun sebagai dokumentasi berdasarkan perintah, spesifikasi, dan hasil yang tercatat di laporan proyek. Kelompok menjalankan perintah secara langsung melalui Terminal dan mendokumentasikannya dengan screenshot; laporan tidak menyatakan bahwa seluruh perintah tersebut sebelumnya dijalankan sebagai file script terpisah. Karena itu, file script di sini adalah susunan ulang untuk dokumentasi dan penggunaan ulang, bukan bukti bahwa script pernah dijalankan saat praktikum.
->
-> File `konfigurasi/ubuntu-guest.xml` merupakan contoh konfigurasi ringkas berdasarkan spesifikasi pada laporan, bukan salinan lengkap hasil ekspor XML dari mesin yang sedang berjalan. Untuk XML yang benar-benar sesuai dengan VM pada perangkat, gunakan script ekspor yang disediakan.
+> **Catatan:** File script (`.sh`) disusun kembali berdasarkan perintah yang tercatat dalam laporan. Selama praktikum, perintah dijalankan langsung melalui Terminal, bukan melalui file script. File XML merupakan contoh konfigurasi berdasarkan spesifikasi Guest VM, bukan hasil ekspor langsung dari VM yang digunakan.
 
 ## 1. Tujuan Proyek
 
@@ -124,13 +120,6 @@ Jalankan script sesuai kebutuhan, misalnya:
 
 Sebagian script menggunakan `sudo` di dalamnya. Jalankan dari akun pengguna biasa yang memiliki hak `sudo`, bukan dari sesi `sudo su`, agar variabel `HOME` dan lokasi ISO pengguna tidak keliru.
 
-### Sebelum membuat VM
-
-- Pastikan ISO `ubuntu-26.04.1-live-server-amd64.iso` tersedia di direktori `Downloads` akun pengguna.
-- Pastikan jaringan Libvirt bernama `default` sudah aktif.
-- Periksa ruang kosong pada filesystem yang menyimpan `/var/lib/libvirt/images`.
-- Pastikan VM bernama `ubuntu-guest` belum ada. Script pembuatan VM akan berhenti jika domain dengan nama tersebut sudah terdaftar.
-- Jangan menjalankan script pembuatan VM jika Guest VM yang sama sudah tersedia. Gunakan script pemeriksaan atau ekspor XML untuk VM yang sudah dibuat.
 
 ## 8. Ringkasan Hasil Pengujian dalam Laporan
 
@@ -155,19 +144,6 @@ Hasil berikut merupakan angka yang dicatat pada laporan proyek, bukan hasil ekse
 - Uji stabilitas direncanakan 120 detik, tetapi catatan hasil menunjukkan pengujian dihentikan setelah 58,50 detik.
 - Lingkungan Host memiliki sumber daya terbatas, sehingga hasil menggambarkan pengamatan pada konfigurasi proyek ini dan bukan benchmark skala industri.
 
-## 10. Keamanan dan Privasi
 
-Jangan mengunggah password, private key, token, file ISO, disk virtual `.qcow2`, atau data pribadi ke repository publik. Screenshot perlu diperiksa sebelum diunggah untuk memastikan tidak menampilkan password, alamat email pribadi, atau informasi lain yang tidak ingin dipublikasikan.
 
-## 11. Konteks Akademik
 
-Proyek: **Membangun Virtualisasi Menggunakan QEMU/KVM dan Libvirt**  
-Mata Kuliah: Sistem Operasi  
-Kelompok: 5  
-Program Studi: Teknik Informatika  
-Universitas Maritim Raja Ali Haji  
-Tahun: 2026
-
----
-
-Dokumentasi ini disusun berdasarkan laporan proyek Kelompok 5. Nilai dan spesifikasi mengikuti data yang tertulis dalam laporan; script dan XML merupakan artefak dokumentasi turunan.
