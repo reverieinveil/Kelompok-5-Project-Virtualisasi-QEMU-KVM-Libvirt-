@@ -1,0 +1,29 @@
+# Disk images and installation media - do not upload to a public repository
+*.iso
+*.qcow2
+*.img
+*.vdi
+*.vhd
+*.vhdx
+
+# Temporary and backup files
+*.log
+*.tmp
+*.swp
+*.swo
+*.bak
+*~
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

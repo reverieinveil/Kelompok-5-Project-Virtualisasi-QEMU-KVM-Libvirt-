@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Contoh konfigurasi ringkas berdasarkan spesifikasi pada laporan Kelompok 5.
+  Ini bukan salinan ekspor XML aktual dari domain Libvirt.
+  Periksa emulator, boot device, controller, dan perangkat lain pada host
+  sebelum menggunakan file ini dengan virsh define.
+-->
+<domain type="kvm">
+  <name>ubuntu-guest</name>
+  <memory unit="MiB">2048</memory>
+  <currentMemory unit="MiB">2048</currentMemory>
+  <vcpu placement="static">2</vcpu>
+
+  <os>
+    <type arch="x86_64">hvm</type>
+    <!-- Sistem Guest telah terpasang pada disk; boot dari hard disk. -->
+    <boot dev="hd"/>
+  </os>
+
+  <devices>
+    <emulator>/usr/bin/qemu-system-x86_64</emulator>
+
+    <disk type="file" device="disk">
+      <driver name="qemu" type="qcow2"/>
+      <source file="/var/lib/libvirt/images/ubuntu-guest.qcow2"/>
+      <target dev="vda" bus="virtio"/>
+    </disk>
+
+    <interface type="network">
+      <source network="default"/>
+      <model type="virtio"/>
+    </interface>
+
+    <graphics type="spice" autoport="yes"/>
+  </devices>
+</domain>
